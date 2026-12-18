@@ -22,6 +22,8 @@ Then save the spec file to disk and print a short summary of what you did.
 
 Check the current Git branch, and abort this entire process if there are any uncommitted, unstaged, or untracked files in the working directory. Tell the user to commit or stash changes before proceeding, and DO NOT GO ANY FURTHER.
 
+If the folder is not a git repo, initialize one, do not stop in that case.
+
 ## Step 2. Parse the arguments
 
 From `$ARGUMENTS`, extract:
