@@ -82,5 +82,11 @@ revoke all on public.profiles from anon, authenticated;
 grant select on public.profiles to authenticated;
 grant update (full_name) on public.profiles to authenticated;
 
--- 7. Creating the manager (run later, after that person has signed up) -------
+-- 7. Give users who signed up before this script ran a profile too ----------
+insert into public.profiles (id, email, full_name, role)
+select id, email, raw_user_meta_data ->> 'full_name', 'employee'
+from auth.users
+on conflict (id) do nothing;
+
+-- 8. Creating the manager (run later, after that person has signed up) -------
 -- update public.profiles set role = 'manager' where email = 'manager@example.com';

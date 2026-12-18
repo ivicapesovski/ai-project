@@ -4,11 +4,11 @@ import { afterEach } from "vitest";
 
 afterEach(() => cleanup());
 
-// jsdom has no matchMedia; the auth card uses it for motion / hover checks.
-if (!window.matchMedia) {
+// Always replace matchMedia: report "reduced motion" so the auth card switches modes instantly.
+{
   window.matchMedia = (query: string) =>
     ({
-      matches: false,
+      matches: query.includes("prefers-reduced-motion: reduce"), // skip card animations
       media: query,
       onchange: null,
       addEventListener: () => {},

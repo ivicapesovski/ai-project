@@ -21,6 +21,7 @@ Add authentication and role-based access control to a React application, using S
   - Managers can read (and, where specified, change) data belonging to employees.
   - No user can change their own role.
 - Each new regitered user gets employee role by default.
+- Only email addresses ending in `@brainster.co` can sign up. This is checked in the form and enforced again in Supabase.
 - One manager user should exist only, created later directly in supabase.
 - Login errors (wrong credentials, unconfirmed email, network failure) are shown as clear, user-friendly messages.
 - While the session and role are still loading, the app shows a loading state instead of flashing protected or login content.

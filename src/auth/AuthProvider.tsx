@@ -3,6 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { friendlyAuthError } from "./errors";
 import { parseRole, type Role } from "./roles";
+import { isAllowedSignupEmail, SIGNUP_DOMAIN_MESSAGE } from "./signupPolicy";
 
 /**
  * loading    – session or role not known yet
@@ -106,11 +107,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signUp = useCallback(async (fullName: string, email: string, password: string) => {
+    if (!isAllowedSignupEmail(email)) throw new Error(SIGNUP_DOMAIN_MESSAGE);
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: { data: { full_name: fullName } },
     });
+    // The database rejects other domains with a generic "Database error saving new user".
+    if (error && /database error saving new user/i.test(error.message)) throw new Error(SIGNUP_DOMAIN_MESSAGE);
     if (error) throw new Error(friendlyAuthError(error));
     return { needsConfirmation: !data.session };
   }, []);

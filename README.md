@@ -1,11 +1,11 @@
 # Workspace: manager and employee roles
 
-A React app (Vite, TypeScript, Tailwind) that uses Supabase for sign-in and data. There are two roles, manager and employee. Each new account becomes an employee. Only one manager can exist, and you set that person up in Supabase yourself.
+A React app (Vite, TypeScript, Tailwind) that uses Supabase for sign-in and data. There are two roles, manager and employee. Only `@brainster.co` email addresses can sign up. Each new account becomes an employee. Only one manager can exist, and you set that person up in Supabase yourself.
 
 ## Set up
 
 1. Create a Supabase project.
-2. In **SQL Editor**, run [supabase/migrations/001_profiles_and_roles.sql](supabase/migrations/001_profiles_and_roles.sql).
+2. In **SQL Editor**, run [001_profiles_and_roles.sql](supabase/migrations/001_profiles_and_roles.sql), then [002_restrict_signup_domain.sql](supabase/migrations/002_restrict_signup_domain.sql).
 3. Copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (from Project Settings → API Keys).
 4. `npm install`, then `npm run dev`.
 
